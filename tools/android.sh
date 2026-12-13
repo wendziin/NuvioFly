@@ -171,9 +171,12 @@ for a in "${APKS[@]}"; do
   expected_abis=$(printf '%s\n' "${ABIS[@]}" | sort -u)
   [ "$actual_abis" = "$expected_abis" ] || { echo "android.sh: $a ABI mismatch" >&2; exit 1; }
   for abi in "${ABIS[@]}"; do
-    for so in libmain.so libSDL2.so libcurl.so libjpeg.so libwebp.so libffmpegJNI.so; do
+    for so in libmain.so libSDL2.so libjpeg.so libwebp.so libffmpegJNI.so; do
       printf '%s\n' "$L" | grep -x "lib/$abi/$so" >/dev/null || { echo "android.sh: $a missing lib/$abi/$so" >&2; exit 1; }
     done
+    if [ "${NUVIO_SEM_CURL:-0}" != 1 ]; then
+      printf '%s\n' "$L" | grep -x "lib/$abi/libcurl.so" >/dev/null || { echo "android.sh: $a missing lib/$abi/libcurl.so" >&2; exit 1; }
+    fi
   done
   printf '%s\n' "$L" | grep '^assets/art/' >/dev/null || { echo "android.sh: $a sem assets/art" >&2; exit 1; }
   printf '%s\n' "$L" | grep '^assets/fonts/' >/dev/null || { echo "android.sh: $a sem assets/fonts" >&2; exit 1; }
