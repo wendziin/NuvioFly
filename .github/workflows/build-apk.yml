@@ -13,6 +13,10 @@ jobs:
       NUVIO_SEM_CURL: "1"
       NUVIO_RUST_MKVCORE: "0"
       NUVIO_ANDROID_OFFLINE: "0"
+      NUVIO_REQUIRE_CORE: "1"
+      NUVIO_SUPABASE_URL: "https://api.nuvio.tv"
+      NUVIO_SUPABASE_ANON_KEY: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJyb2xlIjoiYW5vbiIsImlzcyI6InN1cGFiYXNlIiwiaWF0IjoxNzgxNTIxMzQ2LCJleHAiOjE5MzkyMDEzNDZ9.tmQaj682pwzehpqlgCDMnySOqiUvpgRbrE43T4VJpDI"
+      TV_LOGIN_WEB_BASE_URL: "https://nuvio.tv/tv-login"
     steps:
       - name: Checkout
         uses: actions/checkout@v4

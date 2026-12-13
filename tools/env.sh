@@ -31,6 +31,8 @@ else
 fi
 
 valor() {
+  # Permite configurar via variavel de ambiente (CI/Actions) sem local.properties.
+  if [ -n "${!1:-}" ]; then printf '%s' "${!1}"; return 0; fi
   [ -f "$PROP" ] || return 0
   sed -n "s/^$1=//p" "$PROP" | head -1 | tr -d '\r'
 }
