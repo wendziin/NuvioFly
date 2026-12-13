@@ -23,15 +23,11 @@ jobs:
           distribution: temurin
           java-version: "17"
 
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
-        with:
-          ndk-version: 27.2.12479018
-          cmake-version: 3.22.1
-
-      - name: Install SDK components
+      - name: Install Android SDK components
         run: |
-          sdkmanager "platforms;android-35" "build-tools;35.0.0" "cmake;3.22.1"
+          export ANDROID_HOME="$ANDROID_SDK_ROOT"
+          yes | sdkmanager --licenses >/dev/null 2>&1 || true
+          sdkmanager "platforms;android-35" "build-tools;35.0.0" "ndk;27.2.12479018" "cmake;3.22.1"
 
       - name: Install system deps
         run: sudo apt-get update && sudo apt-get install -y ninja-build python3
